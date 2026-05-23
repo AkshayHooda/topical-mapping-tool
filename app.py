@@ -14,16 +14,19 @@ import networkx as nx
 import requests
 import json
 import os
+import pathlib
 from typing import Optional
 from dotenv import load_dotenv
 
 # ──────────────────────────────────────────────────────────────
 # Configuration
 # ──────────────────────────────────────────────────────────────
-load_dotenv()
+# Resolve .env relative to this script so it loads regardless of cwd
+_ENV_PATH = pathlib.Path(__file__).resolve().parent / ".env"
+load_dotenv(_ENV_PATH)
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", os.getenv("GOOGLE_AI_STUDIO_API_KEY", ""))
-SERP_API_KEY = os.getenv("SERP_API_KEY", os.getenv("SEO_DATA_API_KEY", ""))
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_AI_STUDIO_API_KEY") or ""
+SERP_API_KEY = os.getenv("SERP_API_KEY") or os.getenv("SEO_DATA_API_KEY") or ""
 MODEL_NAME = "gemini-2.0-flash"
 
 # Muted professional palette — one accent, no rainbow
@@ -79,11 +82,35 @@ section[data-testid="stSidebar"] {
 section[data-testid="stSidebar"] * {
     color: var(--text) !important;
 }
-section[data-testid="stSidebar"] .stTextInput > div > div > input {
+
+/* ── All inputs, selects, textareas ──────────────── */
+input, textarea, select,
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox select,
+[data-baseweb="input"] input,
+[data-baseweb="textarea"] textarea,
+[data-baseweb="select"] div {
+    background-color: var(--bg) !important;
     background: var(--bg) !important;
-    border: 1px solid var(--border) !important;
     color: var(--text) !important;
+    border: 1px solid var(--border) !important;
     border-radius: 8px !important;
+    caret-color: var(--text) !important;
+    -webkit-text-fill-color: var(--text) !important;
+}
+input::placeholder, textarea::placeholder {
+    color: var(--text-3) !important;
+    -webkit-text-fill-color: var(--text-3) !important;
+    opacity: 1 !important;
+}
+/* BaseWeb input wrapper */
+[data-baseweb="base-input"] {
+    background-color: var(--bg) !important;
+}
+[data-baseweb="input"] {
+    background-color: var(--bg) !important;
+    border-color: var(--border) !important;
 }
 
 /* ── Buttons ──────────────────────────────────────── */
